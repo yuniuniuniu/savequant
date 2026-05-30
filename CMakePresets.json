@@ -1,0 +1,108 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 23, "patch": 0 },
+  "configurePresets": [
+    {
+      "name":      "default",
+      "displayName": "Default - RelWithDebInfo, tests + bench",
+      "binaryDir": "${sourceDir}/build/default",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE":   "RelWithDebInfo",
+        "QUANT_BUILD_TESTS":  "ON",
+        "QUANT_BUILD_BENCH":  "ON",
+        "QUANT_BUILD_LEGACY": "OFF",
+        "QUANT_WERROR":       "ON"
+      }
+    },
+    {
+      "name":      "debug",
+      "inherits":  "default",
+      "displayName": "Debug build",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "QUANT_WERROR":     "OFF"
+      }
+    },
+    {
+      "name":      "release",
+      "inherits":  "default",
+      "displayName": "Release - max optimization",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE":   "Release",
+        "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG -march=native"
+      }
+    },
+    {
+      "name":      "asan",
+      "inherits":  "debug",
+      "displayName": "AddressSanitizer + UBSan",
+      "binaryDir": "${sourceDir}/build/asan",
+      "cacheVariables": {
+        "QUANT_SANITIZER": "address"
+      }
+    },
+    {
+      "name":      "tsan",
+      "inherits":  "debug",
+      "displayName": "ThreadSanitizer",
+      "binaryDir": "${sourceDir}/build/tsan",
+      "cacheVariables": {
+        "QUANT_SANITIZER": "thread"
+      }
+    },
+    {
+      "name":      "ubsan",
+      "inherits":  "debug",
+      "displayName": "UndefinedBehaviorSanitizer",
+      "binaryDir": "${sourceDir}/build/ubsan",
+      "cacheVariables": {
+        "QUANT_SANITIZER": "undefined"
+      }
+    },
+    {
+      "name":      "ci",
+      "inherits":  "default",
+      "displayName": "CI - RelWithDebInfo, warnings-as-errors",
+      "binaryDir": "${sourceDir}/build/ci",
+      "cacheVariables": {
+        "QUANT_WERROR":     "ON",
+        "QUANT_FETCH_DEPS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "default", "configurePreset": "default" },
+    { "name": "debug",   "configurePreset": "debug"   },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "asan",    "configurePreset": "asan"    },
+    { "name": "tsan",    "configurePreset": "tsan"    },
+    { "name": "ubsan",   "configurePreset": "ubsan"   },
+    { "name": "ci",      "configurePreset": "ci"      }
+  ],
+  "testPresets": [
+    {
+      "name":            "default",
+      "configurePreset": "default",
+      "output":          { "outputOnFailure": true },
+      "execution":       { "noTestsAction": "error", "stopOnFailure": false }
+    },
+    {
+      "name":            "asan",
+      "configurePreset": "asan",
+      "output":          { "outputOnFailure": true }
+    },
+    {
+      "name":            "tsan",
+      "configurePreset": "tsan",
+      "output":          { "outputOnFailure": true }
+    },
+    {
+      "name":            "ci",
+      "configurePreset": "ci",
+      "output":          { "outputOnFailure": true, "verbosity": "verbose" }
+    }
+  ]
+}
