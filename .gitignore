@@ -1,1 +1,75 @@
-/test
+# Build artifacts
+build/
+build-*/
+out/
+cmake-build-*/
+_deps/
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+DartConfiguration.tcl
+
+# IDE
+.vs/
+.vscode/*
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+.cache/
+.ccls-cache/
+.clangd/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local databases & runtime artifacts
+*.db
+*.db-journal
+*.log
+*.csv
+*.snapshot
+core
+core.*
+vgcore.*
+
+# Sensitive / personal config
+*.local.yml
+*.local.yaml
+*.local.json
+.env
+.env.local
+
+# Benchmarks output
+bench/results/
+docs/benchmark-data/
+
+# Python helpers
+__pycache__/
+*.pyc
+.venv/
+
+# Coverage
+*.gcda
+*.gcno
+*.gcov
+coverage/
+*.profraw
+*.profdata
