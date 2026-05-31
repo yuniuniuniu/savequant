@@ -22,5 +22,5 @@ function(quant_add_test target)
         PROPERTIES        TIMEOUT 60)
 endfunction()
 
-# Test executables are added by feature commits, e.g.:
-#   quant_add_test(spsc_queue_test SPSCQueueTest.cpp)
+quant_add_test(spsc_queue_test spsc_queue_test.cpp)
+quant_add_test(mpmc_queue_test mpmc_queue_test.cpp)
