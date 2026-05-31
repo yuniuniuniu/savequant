@@ -35,7 +35,9 @@ endif()
 # Sources are appended by individual feature commits via target_sources().
 # A placeholder TU avoids "no source files" errors when no .cpp has been
 # added yet.
-target_sources(quant_core PRIVATE Stub.cpp)
+target_sources(quant_core PRIVATE
+    Stub.cpp
+    async_logger.cpp)
 
 if(QUANT_ENABLE_HUGEPAGE)
     target_compile_definitions(quant_core PUBLIC QUANT_ENABLE_HUGEPAGE=1)
