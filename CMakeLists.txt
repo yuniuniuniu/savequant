@@ -49,7 +49,7 @@ if(NOT UNIX)
         "quant currently targets Linux/macOS only (uses POSIX shm/mmap).")
 endif()
 
-if(APPLE)
+if(APPLE AND NOT QUANT_FORCE_LEGACY_PARSE)
     message(STATUS "Building on macOS - legacy CTP modules will be skipped.")
     set(QUANT_BUILD_LEGACY OFF CACHE BOOL "" FORCE)
     set(QUANT_ENABLE_CTP   OFF CACHE BOOL "" FORCE)
