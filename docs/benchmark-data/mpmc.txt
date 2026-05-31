@@ -1,0 +1,15 @@
+This does not affect benchmark measurements, only the metadata output.
+***WARNING*** Failed to set thread affinity. Estimated CPU frequency may be incorrect.
+2026-05-31T22:08:41+08:00
+Running ./build/default/bench/mpmc_queue_bench
+Run on (8 X 24 MHz CPU s)
+CPU Caches:
+  L1 Data 64 KiB
+  L1 Instruction 128 KiB
+  L2 Unified 4096 KiB (x8)
+Load Average: 9.24, 5.10, 3.86
+-------------------------------------------------------------------------------------------
+Benchmark                                 Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------------------
+BM_QuantMPMCQueue_SingleThread         10.8 ns         9.82 ns     74321813 items_per_second=203.731M/s
+BM_QuantMPMCQueue_4P4C/real_time        780 ns          645 ns       984418 items_per_second=5.52382M/s

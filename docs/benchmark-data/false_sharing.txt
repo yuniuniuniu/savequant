@@ -1,0 +1,8 @@
+  L1 Instruction 128 KiB
+  L2 Unified 4096 KiB (x8)
+Load Average: 4.05, 3.19, 2.94
+----------------------------------------------------------------------------------------------
+Benchmark                                    Time             CPU   Iterations UserCounters...
+----------------------------------------------------------------------------------------------
+BM_FalseSharing_Contended/real_time    1955833 ns        27230 ns          148 items_per_second=204.516M/s
+BM_FalseSharing_Padded/real_time        506842 ns        23134 ns          574 items_per_second=789.2M/s

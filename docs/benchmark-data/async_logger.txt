@@ -1,0 +1,15 @@
+This does not affect benchmark measurements, only the metadata output.
+***WARNING*** Failed to set thread affinity. Estimated CPU frequency may be incorrect.
+2026-05-31T22:43:09+08:00
+Running ./build/default/bench/async_logger_bench
+Run on (8 X 24 MHz CPU s)
+CPU Caches:
+  L1 Data 64 KiB
+  L1 Instruction 128 KiB
+  L2 Unified 4096 KiB (x8)
+Load Average: 4.74, 3.15, 2.92
+-------------------------------------------------------------------------------
+Benchmark                     Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------
+BM_AsyncLogger_Logf         240 ns          233 ns      2971743 items_per_second=4.28269M/s
+BM_StdioFprintf_Sync        268 ns          247 ns      2934383 items_per_second=4.04875M/s

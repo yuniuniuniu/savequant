@@ -1,0 +1,12 @@
+Run on (8 X 24 MHz CPU s)  [Apple Silicon, macOS arm64, Apple Clang 17]
+CPU Caches:
+  L1 Data 64 KiB
+  L1 Instruction 128 KiB
+  L2 Unified 4096 KiB (x8)
+------------------------------------------------------------------------------------------------------
+Benchmark                                            Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------------------
+BM_QuantSPSCQueue_SingleThread                    8.47 ns         7.36 ns    188016121 items_per_second=271.706M/s
+BM_LegacyLockFreeQueue_SingleThread               18.1 ns         17.6 ns     74247712 items_per_second=113.814M/s
+BM_QuantSPSCQueue_Throughput/real_time            22.4 ns         22.0 ns     61702652 items_per_second=44.6723M/s
+BM_LegacyLockFreeQueue_Throughput/real_time       96.1 ns         77.8 ns     10516277 items_per_second=10.4103M/s

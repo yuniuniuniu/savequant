@@ -18,5 +18,14 @@ function(quant_add_bench target)
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bench")
 endfunction()
 
-# Bench executables are added by feature commits, e.g.:
-#   quant_add_bench(spsc_queue_bench SPSCQueueBench.cpp)
+quant_add_bench(spsc_queue_bench   spsc_queue_bench.cpp)
+quant_add_bench(mpmc_queue_bench   mpmc_queue_bench.cpp)
+quant_add_bench(async_logger_bench async_logger_bench.cpp)
+quant_add_bench(false_sharing_bench false_sharing_bench.cpp)
+
+add_custom_target(quant_run_benches
+    COMMAND $<TARGET_FILE:spsc_queue_bench>    --benchmark_out_format=console
+    COMMAND $<TARGET_FILE:mpmc_queue_bench>    --benchmark_out_format=console
+    COMMAND $<TARGET_FILE:async_logger_bench>  --benchmark_out_format=console
+    COMMAND $<TARGET_FILE:false_sharing_bench> --benchmark_out_format=console
+    COMMENT "Running all quant microbenchmarks")

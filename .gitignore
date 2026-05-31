@@ -57,9 +57,9 @@ vgcore.*
 .env
 .env.local
 
-# Benchmarks output
+# Benchmarks output (the committed snapshots under docs/benchmark-data/
+# are kept on purpose as a reference; only ad-hoc runs are ignored)
 bench/results/
-docs/benchmark-data/
 
 # Python helpers
 __pycache__/
