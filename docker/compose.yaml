@@ -1,0 +1,33 @@
+# One-command demo:
+#
+#   docker compose -f docker/compose.yaml up --build
+#
+# Builds the image (running the unit tests as part of the build) and
+# starts a mock marketcenter that streams synthetic ticks through the
+# lock-free pipeline, printing per-second recv->pop latency percentiles.
+
+services:
+  marketcenter:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: quant/marketcenter:latest
+    container_name: quant-marketcenter
+    # A real HFT deployment would pin to isolated cores; here we just
+    # demonstrate the knobs.
+    command:
+      - "--gateway"
+      - "mock"
+      - "--rate"
+      - "200000"
+      - "--symbols"
+      - "IF2412,IC2412,IH2412"
+      - "--duration"
+      - "60"
+      - "--log-path"
+      - "/tmp/marketcenter.log"
+    # Latency-sensitive workloads benefit from a larger shared-memory
+    # segment; harmless for the demo.
+    shm_size: "256m"
+    ulimits:
+      memlock: -1
