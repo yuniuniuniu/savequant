@@ -74,8 +74,9 @@ if(QUANT_BUILD_BENCH)
     add_subdirectory(bench)
 endif()
 
-# Marketcenter is the rewrite target and gets added once its new sources land.
-if(EXISTS "${CMAKE_SOURCE_DIR}/marketcenter/CMakeLists.txt" AND QUANT_BUILD_LEGACY)
+# Marketcenter is the renovated showcase target. Built unconditionally
+# because its default MockMarketGateway has no Linux-only dependencies.
+if(EXISTS "${CMAKE_SOURCE_DIR}/marketcenter/CMakeLists.txt")
     add_subdirectory(marketcenter)
 endif()
 
