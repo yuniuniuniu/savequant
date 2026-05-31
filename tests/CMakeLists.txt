@@ -24,3 +24,4 @@ endfunction()
 
 quant_add_test(spsc_queue_test spsc_queue_test.cpp)
 quant_add_test(mpmc_queue_test mpmc_queue_test.cpp)
+quant_add_test(shm_region_test shm_region_test.cpp)
