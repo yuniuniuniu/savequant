@@ -37,7 +37,9 @@ endif()
 # added yet.
 target_sources(quant_core PRIVATE
     Stub.cpp
-    async_logger.cpp)
+    async_logger.cpp
+    cpu_affinity.cpp
+    time_util.cpp)
 
 if(QUANT_ENABLE_HUGEPAGE)
     target_compile_definitions(quant_core PUBLIC QUANT_ENABLE_HUGEPAGE=1)
